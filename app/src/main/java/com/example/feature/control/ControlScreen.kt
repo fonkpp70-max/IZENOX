@@ -1,9 +1,11 @@
 package com.example.feature.control
 
+import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -15,6 +17,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -401,7 +404,7 @@ fun ControlScreen(
 
             // 4. About
             ChronicleSurfaceCard(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("О приложении IZENOX", style = MaterialTheme.typography.titleMedium, color = ChronicleColors.SoftWhite)
                     Text(
                         text = "IZENOX • AI Roleplay Engine • Версия 1.0",
@@ -413,6 +416,36 @@ fun ControlScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = ChronicleColors.TextSecondary
                     )
+                    ChronicleDivider()
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(ChronicleShapes.CardSmall)
+                            .clickable {
+                                runCatching {
+                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/cocosblack"))
+                                    context.startActivity(intent)
+                                }
+                            }
+                            .padding(vertical = 6.dp)
+                            .testTag("creator_telegram_link"),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Создатель",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = ChronicleColors.TextMuted
+                            )
+                            Text(
+                                text = "Telegram: @cocosblack",
+                                style = MaterialTheme.typography.titleSmall,
+                                color = ChronicleColors.SoftWhite
+                            )
+                        }
+                        ChronicleBadge(text = "@cocosblack")
+                    }
                 }
             }
 
